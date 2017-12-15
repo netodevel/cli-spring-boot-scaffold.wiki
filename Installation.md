@@ -13,3 +13,12 @@ $ sdk install springboot
 $ spring --version
 Spring Boot v1.5.9.RELEASE
 ```
+
+# Install the Spring Scaffold plugin
+
+```
+$ git clone https://github.com/NetoDevel/cli-spring-boot-scaffold.git
+$ cd cli-spring-boot-scaffold
+$ mvn install
+$ spring install br.com.netodevel:spring-scaffold-cli:0.0.1-SNAPSHOT
+```
