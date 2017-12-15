@@ -27,6 +27,6 @@ After installation run command `spring` in your terminal
 
 you will see
 
-
+![commands](https://github.com/NetoDevel/cli-spring-boot-scaffold/blob/version-0.1.1/etc/commands.png)
 
 
