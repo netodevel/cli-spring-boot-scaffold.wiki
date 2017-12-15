@@ -19,6 +19,11 @@ created src/main/resources/templates/user/show.html
 
 > with this simple command you already have a complete crud (create, read, update, delete).
 
+**it is also possible to generate a scaffold for api rest:**
+
+`spring scaffold -n "User" -p "name: String email: String" -r "true"`
+
+
 ### Controller
 Another very common command is the `spring controller -n "Home"`
 
@@ -70,3 +75,12 @@ public class HomeController {
 </html>
 ```
 
+### Model
+
+command `spring model -n "User" -p "name:String email:String"`
+
+Output:
+```java
+
+
+```
