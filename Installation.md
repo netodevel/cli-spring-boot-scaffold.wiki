@@ -22,3 +22,11 @@ $ cd cli-spring-boot-scaffold
 $ mvn install
 $ spring install br.com.netodevel:spring-scaffold-cli:0.0.1-SNAPSHOT
 ```
+
+After installation run command `spring` in your terminal
+
+you will see
+
+
+
+
