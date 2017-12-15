@@ -5,6 +5,8 @@ There are several commands the main one is the `scaffold` where it generates for
 
 When running `spring scaffold -n "User" -p "name: String email: String"`
 
+**This command generates all crud operation**
+
 you will see.
 ```
 created src/main/java/com/example/model/UserModel.java
@@ -19,10 +21,14 @@ created src/main/resources/templates/user/show.html
 
 > with this simple command you already have a complete crud (create, read, update, delete).
 
+see example: [Sample](https://github.com/NetoDevel/cli-spring-boot-scaffold/tree/master/sample)
+
 **it is also possible to generate a scaffold for api rest:**
 
 `spring scaffold -n "User" -p "name: String email: String" -r "true"`
 
+## Individual Generate
+Are simple and clean generators.
 
 ### Controller
 Another very common command is the `spring controller -n "Home"`
@@ -122,5 +128,35 @@ public class AdminModel implements Serializable {
 	 public String getEmail() {
 		 return this.email;
 	 }
+}
+```
+
+### Repository
+
+command `spring repository -n "Admin"`
+
+Output:
+
+`created src/main/java/com/example/repository/AdminRepository.java`
+
+```java
+@Repository
+public interface AdminRepository {  //extends JpaRepository<?, ?> {
+}
+```
+
+### Service
+
+command `spring service -n "Admin"`
+
+Output:
+
+`created src/main/java/com/example/service/AdminService.java`
+
+```java
+@Service
+@Transactional(readOnly = true)
+public class AdminService {
+
 }
 ```
