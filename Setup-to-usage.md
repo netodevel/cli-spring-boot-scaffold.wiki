@@ -4,7 +4,7 @@ For scaffold to work you need to have a configuration file in your project in th
 * application.properties
 
 
-The `scaffold.info` file has important information for our generator, such as the `root package`, `database name`, and so on.
+The `scaffold.info` has important information for our generator, such as the `root package`, `database name`, and so on.
 
 See the list below for configuration.
 ```
@@ -24,3 +24,12 @@ database: MySQL
 server: Tomcat
 ```
 When our scaffold support multiple types of ORM and database this file is what define what will be generated.
+
+if you use the `spring setup:scaffold` without entering any parameters this is the default file generated.
+
+```
+package:com.example
+dataBaseName:mydb
+username:root
+password:root
+```
