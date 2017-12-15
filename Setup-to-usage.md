@@ -1,4 +1,4 @@
-For scaffold to work you need to have a configuration file in your project in the `src/main/resources` directory, you can create this file manually or use the command s`pring setup:scaffold`. After executing this command two files will be created.
+For scaffold to work you need to have a configuration file in your project in the `src/main/resources` directory, you can create this file manually or use the command `spring setup:scaffold`. After executing this command two files will be created.
 
 * scaffold.info
 * application.properties
