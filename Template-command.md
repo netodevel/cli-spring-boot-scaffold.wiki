@@ -83,7 +83,7 @@ The template command is intended to configure `libs/frameworks` in an existing s
     ```
 * openj9
 
-    `CREATED C:\Users\jose.da.silva.neto\Desktop\new-github\openj9-template-sample/deploy/Dockerfile`
+    `CREATED openj9-template-sample\deploy\Dockerfile`
 
     ```
     FROM adoptopenjdk/openjdk8-openj9
