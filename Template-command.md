@@ -81,4 +81,70 @@ The template command is intended to configure `libs/frameworks` in an existing s
     cloud.aws.stack.auto=false
     cloud.aws.sqs.queue-name=my-queue.fifo
     ```
+* openj9
 
+    `CREATED C:\Users\jose.da.silva.neto\Desktop\new-github\openj9-template-sample/deploy/Dockerfile`
+
+    ```
+    FROM adoptopenjdk/openjdk8-openj9
+
+    RUN mkdir /opt/shareclasses
+    RUN mkdir /opt/app
+
+    ADD ../target/*.jar /opt/app.jar
+
+    EXPOSE 8080
+
+    CMD ["java", "-Xmx512m", "-XX:+IdleTuningGcOnIdle", "-Xtune:virtualized", "-Xscmx512m", "-Xscmaxaot100m", "- 
+                    Xshareclasses:cacheDir=/opt/shareclasses", "-jar", "/opt/app.jar"]
+
+    ```
+    `Add maven plugin in pom.xml`
+
+    ```xml
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>2.4.3</version>
+        <dependencies
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>2.1.5.RELEASE</version>
+            </dependency>
+         </dependencies>
+         <executions>
+            <execution>
+                <phase>package</phase>
+                <goals>
+                    <goal>shade</goal>
+                </goals>
+                <configuration>
+                    <transformers>
+                        <transformer
+                                    implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                    <resource>META-INF/spring.handlers</resource>
+                        </transformer>
+                        <transformer
+                                    implementation="org.springframework.boot.maven.PropertiesMergingResourceTransformer">
+                                    <resource>META-INF/spring.factories</resource>
+                        </transformer>
+                        <transformer
+                                    implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                    <resource>META-INF/spring.schemas</resource>
+                        </transformer>
+                        <transformer
+                                    implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                        <transformer
+                                    implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>com.example.cloudawsmessaging.DemoApplication</mainClass>
+                        </transformer>
+                    </transformers>
+                 </configuration>
+             </execution>
+        </executions>
+        <configuration>
+             <createDependencyReducedPom>false</createDependencyReducedPom>
+        </configuration>
+     </plugin>   
+    ```
