@@ -4,15 +4,11 @@ For scaffold to work you need to have a configuration file in your project in th
 * application.properties
 
 
-The `scaffold.info` has important information for our generator, such as the `root package`, `database name`, and so on.
+The `scaffold.info` has important information for our generator, such as the `root package`.
 
 See the list below for configuration.
 ```
 package: "your root package"
-database: "your database"
-dataBaseName: "name of your database"
-user-database:
-password-database:
 ```
 
 if you use the `spring setup:scaffold` without entering any parameters this is the default file generated.
