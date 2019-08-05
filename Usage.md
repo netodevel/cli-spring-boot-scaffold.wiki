@@ -23,10 +23,6 @@ created src/main/resources/templates/user/show.html
 
 see example: [Sample](https://github.com/NetoDevel/cli-spring-boot-scaffold/tree/master/sample)
 
-**it is also possible to generate a scaffold for api rest:**
-
-`spring scaffold -n "User" -p "name: String email: String" -r "true"`
-
 ## Individual Generate
 Are simple and clean generators.
 
@@ -91,43 +87,13 @@ Output:
 
 ```java
 @Entity
-@Table(name = "admins")
-public class AdminModel implements Serializable {
-
-	 private static final long serialVersionUID = 1L;
+@Data
+public class AdminModel {
 	
 	 @Id @GeneratedValue(strategy = GenerationType.AUTO)
 	 private Integer id;
-
-	 @Column(name="name")
 	 private String name;
-
-	 @Column(name="email")
 	 private String email;
-
-	 public void setId(Integer id) { 
-	 	this.id = id; 
- 	 }
-	 
-	 public Integer getId() { 
-	 	return id; 
- 	 }
-
-	 public void setName(String name) {
-		 this.name = name;
-	 }
-
-	 public String getName() {
-		 return this.name;
-	 }
-
-	 public void setEmail(String email) {
-		 this.email = email;
-	 }
-
-	 public String getEmail() {
-		 return this.email;
-	 }
 }
 ```
 
